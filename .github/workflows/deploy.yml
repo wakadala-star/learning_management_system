@@ -3,6 +3,9 @@ name: Build and Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
@@ -12,7 +15,7 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -35,6 +38,12 @@ jobs:
       - name: Build Angular app
         working-directory: frontend
         run: npm run build -- --configuration=production --base-href=/learning_management_system/
+
+      - name: Verify build output
+        run: |
+          echo "Checking build output..."
+          ls -la frontend/dist/learning-management-system/browser/
+          echo "Build verification complete."
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
