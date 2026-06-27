@@ -1,0 +1,161 @@
+<div class="p-6">
+  <h1 class="text-2xl font-bold mb-6">Parent Dashboard</h1>
+  
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-500">Children</p>
+          <p class="text-2xl font-semibold">{{ childrenIds().length }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="p-3 rounded-full bg-green-100 text-green-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-500">Total Fees</p>
+          <p class="text-2xl font-semibold">UGX {{ totalFees().toLocaleString() }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-500">Pending Fees</p>
+          <p class="text-2xl font-semibold">UGX {{ pendingFees().toLocaleString() }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="p-3 rounded-full bg-purple-100 text-purple-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-500">Average Grade</p>
+          <p class="text-2xl font-semibold">{{ averageGrade() }}%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Children Summary Cards -->
+  <div class="mb-8">
+    <h2 class="text-xl font-semibold mb-4">Children Overview</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      @for (child of children(); track child.id) {
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center">
+              <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold">
+                {{ child.name.charAt(0) }}
+              </div>
+              <div class="ml-4">
+                <h3 class="font-semibold">{{ child.name }}</h3>
+                <p class="text-sm text-gray-500">{{ child.email }}</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-sm" [ngClass]="getStatusBadgeClass(getChildFeeStatus(child.id))">
+              {{ getChildFeeStatus(child.id) }}
+            </span>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div class="text-center p-3 bg-gray-50 rounded-lg">
+              <p class="text-sm text-gray-500">Average Grade</p>
+              <p class="text-xl font-bold" [ngClass]="getGradeColor(getChildAverageGrade(child.id))">
+                {{ getChildAverageGrade(child.id) }}%
+              </p>
+            </div>
+            <div class="text-center p-3 bg-gray-50 rounded-lg">
+              <p class="text-sm text-gray-500">Status</p>
+              <p class="text-xl font-bold capitalize">{{ child.status }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Recent Grades -->
+    <div class="bg-white rounded-lg shadow">
+      <div class="p-4 border-b">
+        <h3 class="font-semibold">Recent Grades</h3>
+      </div>
+      <div class="p-4">
+        @if (recentGrades().length === 0) {
+          <p class="text-gray-500 text-center py-4">No recent grades</p>
+        } @else {
+          <div class="space-y-3">
+            @for (grade of recentGrades(); track grade.id) {
+              <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div>
+                  <p class="font-medium">{{ getChildName(grade.studentId) }}</p>
+                  <p class="text-sm text-gray-500">{{ grade.assessmentName }}</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-semibold" [ngClass]="getGradeColor(grade.percentage)">
+                    {{ grade.score }}/{{ grade.maxScore }}
+                  </p>
+                  <p class="text-sm text-gray-500">{{ grade.letterGrade }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Recent Fees -->
+    <div class="bg-white rounded-lg shadow">
+      <div class="p-4 border-b">
+        <h3 class="font-semibold">Recent Fee Activity</h3>
+      </div>
+      <div class="p-4">
+        @if (recentFees().length === 0) {
+          <p class="text-gray-500 text-center py-4">No recent fees</p>
+        } @else {
+          <div class="space-y-3">
+            @for (fee of recentFees(); track fee.id) {
+              <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div>
+                  <p class="font-medium">{{ getChildName(fee.studentId) }}</p>
+                  <p class="text-sm text-gray-500">{{ fee.description }}</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-semibold">UGX {{ fee.amount.toLocaleString() }}</p>
+                  <span class="px-2 py-1 rounded-full text-xs" [ngClass]="getStatusBadgeClass(fee.status)">
+                    {{ fee.status }}
+                  </span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

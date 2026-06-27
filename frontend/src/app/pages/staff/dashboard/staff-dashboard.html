@@ -1,0 +1,133 @@
+<div class="space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold text-gray-900">Staff Dashboard</h1>
+    <p class="text-gray-600">Welcome back, {{ auth.user()?.name }}. Here's an overview of your courses.</p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    @for (stat of stats(); track stat.label) {
+      <div class="bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md transition-shadow">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-500">{{ stat.label }}</p>
+            <p class="text-2xl font-bold text-gray-900 mt-1">{{ stat.value }}</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center"
+            [class.bg-purple-50]="stat.color === 'purple'"
+            [class.bg-blue-50]="stat.color === 'blue'"
+            [class.bg-green-50]="stat.color === 'green'"
+            [class.bg-yellow-50]="stat.color === 'yellow'">
+            @switch (stat.icon) {
+              @case ('courses') {
+                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              }
+              @case ('students') {
+                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              }
+              @case ('quizzes') {
+                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              }
+              @case ('score') {
+                <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              }
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 bg-white rounded-xl border border-gray-200">
+      <div class="p-5 border-b border-gray-100">
+        <h2 class="text-lg font-semibold text-gray-900">My Courses</h2>
+      </div>
+      <div class="p-5 space-y-3">
+        @for (course of myCourses(); track course.id) {
+          <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-gray-900">{{ course.name }}</p>
+                <p class="text-xs text-gray-500">{{ course.code }} &middot; {{ course.schedule }}</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-sm font-medium text-gray-900">{{ course.enrolled }}/{{ course.maxEnrolled }}</p>
+              <p class="text-xs text-gray-500">enrolled</p>
+            </div>
+          </div>
+        } @empty {
+          <p class="text-sm text-gray-500 text-center py-4">No courses assigned.</p>
+        }
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <div class="bg-white rounded-xl border border-gray-200">
+        <div class="p-5 border-b border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900">Upcoming Quizzes</h2>
+        </div>
+        <div class="p-5 space-y-3">
+          @for (quiz of upcomingQuizzes(); track quiz.id) {
+            <div class="p-3 rounded-lg bg-gray-50">
+              <p class="text-sm font-medium text-gray-900">{{ quiz.title }}</p>
+              <p class="text-xs text-gray-500 mt-1">{{ quiz.courseName }}</p>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-xs text-gray-500">{{ quiz.duration }} min</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium"
+                  [class.bg-green-100]="quiz.status === 'active'"
+                  [class.text-green-800]="quiz.status === 'active'"
+                  [class.bg-blue-100]="quiz.status === 'upcoming'"
+                  [class.text-blue-800]="quiz.status === 'upcoming'">
+                  {{ quiz.status }}
+                </span>
+              </div>
+            </div>
+          } @empty {
+            <p class="text-sm text-gray-500 text-center py-4">No upcoming quizzes.</p>
+          }
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-gray-200">
+        <div class="p-5 border-b border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900">Recent Grades</h2>
+        </div>
+        <div class="p-5 space-y-3">
+          @for (grade of recentGrades(); track grade.id) {
+            <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50">
+              <div>
+                <p class="text-sm font-medium text-gray-900">{{ grade.studentName }}</p>
+                <p class="text-xs text-gray-500">{{ grade.assessmentName }}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-semibold"
+                  [class.text-green-600]="grade.percentage >= 80"
+                  [class.text-yellow-600]="grade.percentage >= 60 && grade.percentage < 80"
+                  [class.text-red-600]="grade.percentage < 60">
+                  {{ grade.percentage }}%
+                </p>
+                <p class="text-xs text-gray-500">{{ grade.letterGrade }}</p>
+              </div>
+            </div>
+          } @empty {
+            <p class="text-sm text-gray-500 text-center py-4">No grades yet.</p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
